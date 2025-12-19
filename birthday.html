@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Magical Surprise ✨</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle, #2b1055, #000000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Georgia", serif;
+            overflow: hidden;
+            color: #f5deb3;
+        }
+
+        .page {
+            display: none;
+            background: rgba(20, 10, 40, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 0 25px rgba(255,215,0,0.4);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-weight: normal;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 22px;
+            border: none;
+            background: #5a2d82;
+            color: #ffd700;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255,215,0,0.4);
+        }
+
+        button:hover {
+            background: #7b3fb0;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 14px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -20px; opacity: 1; }
+            100% { bottom: 110%; opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="bgm" loop>
+    <source src="magic.mp3" type="audio/mpeg">
+</audio>
+
+
+    <!-- Page 1 -->
+    <div class="page active">
+        <h1>A Letter Has Arrived ✉️</h1>
+        <p>
+            This message is meant for someone truly magical.  
+            Please read carefully.
+        </p>
+        <button onclick="nextPage()">Continue</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+        <h1>From the Wizarding World ✨</h1>
+        <p>
+            Not everyone receives a letter like this.  
+            Only those with a special place in my heart.
+        </p>
+        <button onclick="nextPage()">Continue</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page">
+        <h1>The Magic Grows 🪄</h1>
+        <p>
+            This witch makes my world brighter,  
+            my heart stronger,  
+            and my days happier.
+        </p>
+        <button onclick="nextPage()">Reveal</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page">
+        <h1>Happy Birthday, SIMRAN 🎂</h1>
+        <p>
+            You are my favorite kind of magic.  
+            No spell could ever compare to you.
+        </p>
+        <p>
+            I hope this small magical surprise  
+            made you smile today.
+        </p>
+        <p>
+             ❤️
+        </p>
+    </div>
+
+  <script>
+    let currentPage = 0;
+    const pages = document.querySelectorAll(".page");
+    const music = document.getElementById("bgm");
+
+    function nextPage() {
+        if (currentPage === 0) {
+            music.volume = 0.6;
+            music.play();
+        }
+
+        pages[currentPage].classList.remove("active");
+        currentPage++;
+        pages[currentPage].classList.add("active");
+    }
+
+    function createSparkle() {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.innerHTML = "✨";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, 6000);
+    }
+
+    setInterval(createSparkle, 350);
+</script>
+
+
+</body>
+</html>
